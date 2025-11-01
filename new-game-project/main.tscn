@@ -1,0 +1,119 @@
+[gd_scene load_steps=4 format=3 uid="uid://bvkp806w628i2"]
+
+[ext_resource type="Script" uid="uid://c8vt46h7blx1o" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bbucusbfw0k3i" path="res://UniformGridContainer.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c8fl1pjntnm6j" path="res://PartyMemberCard.tscn" id="2_h2yge"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_stretch_ratio = 0.0
+script = ExtResource("1_ig7tw")
+
+[node name="EnemyTargetList" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -257.0
+offset_top = -190.0
+offset_right = 286.0
+offset_bottom = 162.0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(8, 8)
+layout_direction = 4
+layout_mode = 2
+
+[node name="PartyContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 91
+
+[node name="EnemyLabel" type="Label" parent="MarginContainer/VBoxContainer/PartyContainer"]
+layout_mode = 2
+text = "Enemy"
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerLabel" type="Label" parent="MarginContainer/VBoxContainer/PartyContainer"]
+layout_mode = 2
+text = "Player"
+metadata/_edit_use_anchors_ = true
+
+[node name="MemberCard0" parent="MarginContainer/VBoxContainer/PartyContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+
+[node name="MemberCard1" parent="MarginContainer/VBoxContainer/PartyContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+
+[node name="MemberCard2" parent="MarginContainer/VBoxContainer/PartyContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+
+[node name="MemberCard3" parent="MarginContainer/VBoxContainer/PartyContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Info"
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainers" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="AttackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainers"]
+layout_mode = 2
+text = "Attack"
+metadata/_edit_use_anchors_ = true
+
+[node name="SkillButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainers"]
+layout_mode = 2
+text = "Skill"
+metadata/_edit_use_anchors_ = true
+
+[node name="RunButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainers"]
+layout_mode = 2
+text = "Run"
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemsButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainers"]
+layout_mode = 2
+text = "Items"
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="EnemyCardContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+columns = 4
+
+[node name="EnemyImageContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+localize_numeral_system = false
+columns = 4
+script = ExtResource("2_0xm2m")
+
+[node name="SkillPopupMenu" type="PopupMenu" parent="MarginContainer"]
+position = Vector2i(595, 310)
+
+[node name="ItemPopupMenu" type="PopupMenu" parent="MarginContainer"]
+auto_translate_mode = 1
+position = Vector2i(595, 310)
+
+[connection signal="id_pressed" from="MarginContainer/SkillPopupMenu" to="." method="_on_skill_selected"]
+[connection signal="id_pressed" from="MarginContainer/ItemPopupMenu" to="." method="_on_item_selected"]
+[connection signal="id_pressed" from="MarginContainer/ItemPopupMenu" to="." method="_on_item_popup_menu_id_pressed"]
